@@ -1,5 +1,5 @@
 
-Repositori ini adalah tugas-tugas pada magang Banyubramanta
+Repositori ini berisi tugas-tugas pada magang Banyubramanta
 
 Nama : Aulia Rahama Sayidatina
 
