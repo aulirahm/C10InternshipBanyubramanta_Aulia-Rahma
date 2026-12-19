@@ -1,3 +1,5 @@
+# Tugas ArduSub dan Mavros
+
 Repositori ini mendokumentasikan praktik integrasi sistem kendali bawah air menggunakan **ROS 2**, **MAVROS**, dan **ArduSub (SITL)**. Fokus utama proyek ini adalah memahami alur kendali dari input *joystick* hingga sinyal PWM keluaran aktuator, meliputi verifikasi koneksi, *arming* & pergantian *flight mode*, pengujian *RC override*, serta pembuatan *package* **MAVLink Bridge Node**.
 
 ---
@@ -109,3 +111,8 @@ ros2 run joy_control controller_node
   ```bash
   ros2 run joy joy_node
   ```
+
+ ### Dokumentasi
+
+ [screen-capture (2).webm](https://github.com/user-attachments/assets/8bb816e1-33fc-4000-a308-08d48b270cad)
+
