@@ -30,7 +30,7 @@ graph LR
     A["Joystick"] --> B["joy_node"]
     B -->|"/joy"| C["joy_to_ardusub <br/> Bridge Node"]
     C -->|"/mavros/manual_control/send"| D["MAVROS <br/> apm.launch"]
-    D <-->|"UDP 14551"| E["ArduSub SITL"]--> F["Simulator Gazebo <br/> Model Kapal/ROV"]
+    D <-->|"UDP 14551"| E["ArduSub SITL"]--> F["Kapal/ROV"]
 ```
 ---
 ## Struktur Package 
