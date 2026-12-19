@@ -115,4 +115,3 @@ ros2 run joy_control controller_node
  ### Dokumentasi
 
  [screen-capture (2).webm](https://github.com/user-attachments/assets/8bb816e1-33fc-4000-a308-08d48b270cad)
-
