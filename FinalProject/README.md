@@ -33,7 +33,7 @@ graph LR
     D <-->|UDP 14551| E[ArduSub SITL <br/> -f vectored]
     E <-->|--model JSON| F[Simulator Gazebo <br/> Model Kapal/ROV]
     E -.->|UDP 14550| G[QGroundControl <br/> Opsional]
-    D -.->|Monitoring| H[/mavros/state  <br/> /mavros/rc/out]
+    D -.->|Monitoring| H[/mavros/state & <br/> /mavros/rc/out]
 ```
 ---
 ## Struktur Package 
