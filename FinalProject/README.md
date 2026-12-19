@@ -150,3 +150,32 @@ Untuk mematikan motor setelah pengujian selesai, lakukan *disarm*:
 ```bash
 ros2 service call /mavros/cmd/arming mavros_msgs/srv/CommandBool "{value: false}"
 ```
+
+#### Pendeteksian Yolov5
+Apabila ingin menggunakan pendeteksian bisa menggunakan `/model/best.pt` dengan langkah langkah berikut:
+
+```bash
+# Instalasi yolov5 terlebih dahulu
+git clone https://github.com/ultralytics/yolov5
+cd yolov5
+pip install -r requirements.txt 
+```
+
+```bash
+# Instalasi yolov5 terlebih dahulu
+git clone https://github.com/ultralytics/yolov5
+cd yolov5
+pip install -r requirements.txt 
+```
+
+```bash
+python3 detect.py --weights /model/best.pt --source 0
+```
+
+```bash
+# Untuk melihat hasilnya
+ros2 run rqt_image_view  rqt_image_view 
+```
+
+[screen-capture (4).webm](https://github.com/user-attachments/assets/1dbe477d-bcc4-486d-8a17-53f6518d1a0d)
+
