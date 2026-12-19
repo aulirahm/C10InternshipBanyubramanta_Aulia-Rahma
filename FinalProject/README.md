@@ -1,26 +1,27 @@
+# Final Project Individu 
 
 
-
-### 1. Deskripsi Komponen Proyek
-
-Proyek `FinalProject` ini menggabungkan deskripsi model 3D wahana bawah air di Gazebo yang berisi map/Arena/Objek menggunakan model KKI 2026 dengan sistem kendali berbasis **ROS 2**, **MAVROS**, dan **ArduSub SITL**:
+Repositori ini berisi seluruh hasil pengerjaan tugas dan *Final Project* pada program magang **Banyubramanta**. Cakupan proyek meliputi dasar **ROS 2**, simulasi di **Gazebo**, integrasi autopilot **ArduSub SITL & MAVROS**, serta kendali penuh model 3D kapal ROV menggunakan joystick di Gazebo yang berisi map/Arena/Objek menggunakan model KKI 2026.
 
 ---
 
-### 2. Cara Kerja Bridge Node (`joy_to_ardusub`)
+## Dependensi
 
-*Node* `joy_to_ardusub` berlangganan (*subscribe*) ke *topic* `/joy` (`sensor_msgs/msg/Joy`), membaca indeks `axes[...]` dan `buttons[...]` dari joystick, lalu mengonversinya menjadi pesan kendali manual yang dipublikasikan ke `/mavros/manual_control/send` (`mavros_msgs/msg/ManualControl`).
+Pastikan perangkat lunak dan *package* berikut sudah terpasang sebelum menjalankan proyek:
 
-* **Peran MAVROS**: Menerima pesan dari `/mavros/manual_control/send` dan meneruskannya dalam format protokol MAVLink ke ArduSub SITL melalui port UDP `14551`.
-* **Peran ArduSub SITL (`-f vectored --model JSON`)**:
-  * `-f vectored` memilih konfigurasi *frame* *thruster* vektor sehingga *motor mixing* menyesuaikan susunan *thruster* pada robot.
-  * `--model JSON` menghubungkan fisika dan aktuator antara SITL dengan plugin ArduPilot pada simulator Gazebo.
-  * `--out=udp:127.0.0.1:14551` memisahkan jalur komunikasi MAVROS dari port default QGroundControl (`14550`) agar keduanya tidak bentrok saat dijalankan bersamaan.
-* **Syarat Pergerakan Motor (`MANUAL` & `ARM`)**: Pada firmware ArduSub (`mode_manual.cpp`), perintah kendali hanya akan menghasilkan perubahan sinyal PWM *thruster* apabila robot berada dalam mode `MANUAL` dan statusnya sudah `armed: true`. Saat stik digerakkan dalam kondisi *armed*, nilai PWM pada `/mavros/rc/out` berubah dari posisi netral (`1500`) menuju rentang `1100–1900`, yang kemudian dikirim ke Gazebo untuk menggerakkan model robot.
-
----
+* **Sistem Operasi & ROS 2:** Ubuntu 24.04 LTS dengan **ROS 2 Jazzy**
+* **Build Tools:** `colcon` (`python3-colcon-common-extensions`), `cmake`, dan compiler C++
+* **Input Joystick:** `ros-jazzy-joy` (beserta joystick fisik, atau *publish* manual ke `/joy`)
+* **Pixhawk & Komunikasi MAVLink:**
+  * ArduSub SITL** (Pixhawk Virtual)
+  * **MAVROS** (`ros-jazzy-mavros`, `ros-jazzy-mavros-extras`)
 
 ## Alur Sistem
+
+* *Node* `joy_to_ardusub` berlangganan (*subscribe*) ke *topic* `/joy` (`sensor_msgs/msg/Joy`), membaca indeks `axes[...]` dan `buttons[...]` dari joystick, lalu mengonversinya menjadi pesan kendali manual yang dipublikasikan ke `mavros/manual_control/send`
+* MAVROS**: Menerima pesan dari `/mavros/manual_control/send` dan meneruskannya dalam format protokol MAVLink ke ArduSub SITL melalui port UDP `14551`.
+* ArduSub SITL memilih konfigurasi *frame* *thruster* disesuaikan susunan *thruster* pada robot.
+---
 
 Alur kendali penuh menghubungkan input *joystick* melalui ROS 2  dan MAVROS menuju ArduSub SITL hingga menggerakkan model kapal di simulator Gazebo:
 
@@ -57,7 +58,7 @@ FinalProject/
 
 ## How to Run
 
-### 0. Build Workspace ROS 2 (C++ Bridge Node)
+### 0. Build Workspace ROS 2
 
 Build terlebih dahulu *package* `joy_to_ardusub` sebelum menjalankan simulasi:
 
@@ -70,7 +71,7 @@ source install/setup.bash
 
 ---
 
-### Langkah 1 — Jalankan Simulator Kapal
+### Langkah 1 — Jalankan Gazebo
 ```bash
 source install/setup.bash
 ros2 launch banyu_description sim.launch.py
@@ -123,7 +124,7 @@ ros2 topic echo /joy
 
 ---
 
-### Langkah 5 — Jalankan Bridge Node C++ `joy_to_ardusub` (Terminal 4)
+### Langkah 5 — Jalankan Bridge Node
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -133,9 +134,9 @@ ros2 run joy_to_ardusub joy_to_ardusub_node
 
 ---
 
-### Langkah 6 — Set Mode `MANUAL` dan `ARM` (Terminal 5 atau Tombol Joystick)
+### Langkah 6 — Set Mode `MANUAL` dan `ARM`
 
-Motor ArduSub hanya akan merespons input kendali saat status sudah `armed` (sesuai `mode_manual.cpp:20-34`). Jalankan *service* berikut untuk mengatur mode dan *arming*:
+Motor ArduSub hanya akan merespons input kendali saat status sudah `armed`. Jalankan *service* berikut untuk mengatur mode dan *arming*:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
