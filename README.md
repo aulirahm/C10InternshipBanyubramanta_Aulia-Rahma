@@ -1,1 +1,6 @@
-# C10InternshipBanyubramanta_Aulia-Rahma
+
+Repositori ini adalah tugas-tugas pada magang Banyubramanta
+
+Nama : Aulia Rahama Sayidatina
+
+NRP : 5025261010
