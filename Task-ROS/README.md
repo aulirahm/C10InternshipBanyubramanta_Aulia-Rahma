@@ -11,9 +11,9 @@ Data dari *joystick* diteruskan melalui *topic* `/joy` ke *node* `controller`, l
 
 ```mermaid
 graph LR
-    A[Joystick Xbox] -->|USB / Bluetooth| B[joy_node]
-    B -->|/joy <br/> sensor_msgs/msg/Joy| C[controller_node]
-    C -->|/cmd_vel <br/> geometry_msgs/msg/Twist| D[AUV / ROV / Monitor]
+    A[Joystick Xbox] --> B[joy_node]
+    B -->|/joy| C[controller_node]
+    C -->|/cmd_vel| D[Perintah gerak]
 ```
 
 1. *Node* dari *package* `joy` memublikasikan data ke *topic* `/joy`.
