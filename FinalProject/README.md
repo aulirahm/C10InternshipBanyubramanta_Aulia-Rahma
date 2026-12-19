@@ -27,15 +27,12 @@ Alur kendali penuh menghubungkan input *joystick* melalui ROS 2  dan MAVROS menu
 
 ```mermaid
 graph LR
-    A[Joystick <br/> /dev/input/js*] --> B[joy_node]
-    B -->|/joy <br/> sensor_msgs/Joy| C[joy_to_ardusub <br/> C++ Bridge Node]
-    C -->|/mavros/manual_control/send| D[MAVROS <br/> apm.launch]
-    D <-->|UDP 14551| E[ArduSub SITL <br/> -f vectored]
-    E <-->|--model JSON| F[Simulator Gazebo <br/> Model Kapal/ROV]
-    E -.->|UDP 14550| G[QGroundControl <br/> Opsional]
-    D -.->|Monitoring| H[/mavros/state & <br/> /mavros/rc/out]
+    A["Joystick"] --> B["joy_node"]
+    B -->|"/joy"| C["joy_to_ardusub <br/> Bridge Node"]
+    C -->|"/mavros/manual_control/send"| D["MAVROS <br/> apm.launch"]
+    D <-->|"UDP 14551"| E["ArduSub SITL"]
+    E <-->|"Ardusub"| F["Simulator Gazebo <br/> Model Kapal/ROV"]
 ```
-
 ---
 ## Struktur Package 
 
