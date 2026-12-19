@@ -23,7 +23,7 @@ Pastikan perangkat lunak dan *package* berikut sudah terpasang sebelum menjalank
 * ArduSub SITL memilih konfigurasi *frame* *thruster* disesuaikan susunan *thruster* pada robot.
 ---
 
-Alur kendali penuh menghubungkan input *joystick* melalui ROS 2  dan MAVROS menuju ArduSub SITL hingga menggerakkan model kapal di simulator Gazebo:
+Alur kendali penuh menghubungkan input *joystick* melalui ROS 2  dan MAVROS menuju ArduSub SITL hingga menggerakkan model kapal di  Gazebo:
 
 ```mermaid
 graph LR
@@ -35,6 +35,7 @@ graph LR
     E -.->|UDP 14550| G[QGroundControl <br/> Opsional]
     D -.->|Monitoring| H[/mavros/state & <br/> /mavros/rc/out]
 ```
+
 ---
 ## Struktur Package 
 
